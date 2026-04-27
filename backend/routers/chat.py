@@ -5,7 +5,7 @@
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-# ── Request / Response schemas ─────────────────────────────────────────────────
+# Request / Response schemas 
 
 class ChatRequest(BaseModel):
     """Validated incoming chat payload."""
@@ -26,7 +26,7 @@ class ChatResponse(BaseModel):
     sources: list[SourceItem]
 
 
-# ── Router ─────────────────────────────────────────────────────────────────────
+# Router 
 
 router = APIRouter(prefix="/chat", tags=["chat"])
 

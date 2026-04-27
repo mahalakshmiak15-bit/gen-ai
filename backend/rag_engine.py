@@ -20,7 +20,7 @@ DATASETS = {
     "college_information": DATA_DIR / "enhanced_college_dataset.json",
 }
 
-# ------------------ EMBEDDING MODEL ------------------
+# EMBEDDING MODEL
 
 class SentenceTransformerEmbeddings(Embeddings):
     def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
@@ -46,18 +46,18 @@ def build_embedding_model():
     return SentenceTransformerEmbeddings()
 
 
-# ------------------ RETRIEVAL LOGIC (FIXED) ------------------
+# RETRIEVAL LOGIC
 
 def hybrid_retrieve(vector_store, query, k=5):
     """
-    Balanced multi-college retrieval (FIXED VERSION)
+    Balanced multi-college retrieval 
     """
 
     try:
         # Expand search space for better coverage
         results = vector_store.similarity_search_with_score(
             query,
-            k=k * 6
+            k=k * 5
         )
     except Exception as e:
         raise RuntimeError(f"Vector search failed: {e}")
@@ -110,7 +110,7 @@ def hybrid_retrieve(vector_store, query, k=5):
     return balanced_results[:k]
 
 
-# ------------------ LLM GENERATION ------------------
+# LLM GENERATION 
 
 class GroqAnswerGenerator:
     def __init__(self, api_key: str):
@@ -164,7 +164,7 @@ class GroqAnswerGenerator:
         return response.content
 
 
-# ------------------ MAIN RAG CLASS ------------------
+# MAIN RAG CLASS
 
 class CollegeAdmissionRAG:
     def __init__(self, groq_api_key: str = None):
