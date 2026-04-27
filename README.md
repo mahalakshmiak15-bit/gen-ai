@@ -104,8 +104,7 @@ pip install -r requirements.txt
 #python -m pip install -r requirements.txt
 
 # Configure environment
-cp .env.example .env
-# Edit .env — set GROQ_API_KEY at minimum
+Edit .env — set GROQ_API_KEY at minimum
 
 # Build the vector database (run once, or after updating data/)
 python ingest.py

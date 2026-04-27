@@ -6,7 +6,7 @@ import styles from './QuickActions.module.css'
 const QUICK_QUERIES = [
   { label: 'IIT Madras fees', query: 'What is the fee structure at IIT Madras?' },
   { label: 'NIT Trichy docs', query: 'What documents do I need for NIT Trichy?' },
-  { label: 'JEE deadlines', query: 'When is the JEE Advanced registration deadline?' },
+  { label: 'Fees IIT Madras and IIT Delhi', query: 'What is the fee structure at IIT Madras and IIT Delhi?' },
   { label: 'BITS Pilani cutoff', query: 'What is the BITSAT cutoff for BITS Pilani?' },
 ]
 
